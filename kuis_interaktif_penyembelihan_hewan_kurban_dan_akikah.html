@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kuis PAI: Penyembelihan Hewan, Kurban, dan Akikah</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Amiri -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #ecfdf5 0%, #f0f9ff 50%, #fffbeb 100%);
+      min-height: 100vh;
+    }
+
+    /* Pola geometris halus pada latar belakang */
+    .islamic-pattern {
+      background-image: radial-gradient(#059669 0.75px, transparent 0.75px), radial-gradient(#d97706 0.75px, transparent 0.75px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
+      opacity: 0.06;
+    }
+
+    /* Animasi transisi halus */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-fade-up {
+      animation: fadeSlideUp 0.35s ease-out forwards;
+    }
+
+    @keyframes pulsePop {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.02); }
+      100% { transform: scale(1); }
+    }
+
+    .animate-pop {
+      animation: pulsePop 0.3s ease-in-out;
+    }
+
+    /* Custom Scrollbar untuk Review */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+  </style>
+</head>
+<body class="text-slate-800 antialiased relative selection:bg-emerald-200 selection:text-emerald-900">
+  <!-- Background Pattern Layer -->
+  <div class="fixed inset-0 islamic-pattern pointer-events-none z-0"></div>
+
+  <!-- Main Wrapper -->
+  <div class="relative z-10 min-h-screen flex flex-col justify-between px-4 py-6 sm:px-6 lg:px-8">
+    
+    <!-- Header Bar -->
+    <header class="max-w-4xl w-full mx-auto flex items-center justify-between bg-white/85 backdrop-blur-md border border-emerald-100 shadow-sm rounded-2xl px-4 py-3 sm:px-6 mb-6">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md shadow-emerald-200">
+          <i class="fa-solid fa-kaaba text-lg"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 block">Pendidikan Agama Islam • SMP</span>
+          <h1 class="text-sm sm:text-base font-extrabold text-slate-800 leading-tight">Penyembelihan, Kurban &amp; Akikah</h1>
+        </div>
+      </div>
+
+      <!-- Badge Status / Timer saat kuis aktif -->
+      <div id="header-stats" class="hidden items-center gap-2 sm:gap-3">
+        <div class="flex items-center gap-1.5 bg-amber-50 border border-amber-200 text-amber-800 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold">
+          <i class="fa-regular fa-clock text-amber-600"></i>
+          <span id="timer-display">00:00</span>
+        </div>
+        <div class="flex items-center gap-1.5 bg-emerald-50 border border-emerald-200 text-emerald-800 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-bold">
+          <i class="fa-solid fa-star text-emerald-600"></i>
+          <span>Skor: <span id="live-score">0</span></span>
+        </div>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT CONTAINER -->
+    <main class="max-w-4xl w-full mx-auto flex-grow flex items-center justify-center">
+      
+      <!-- 1. START SCREEN -->
+      <section id="start-screen" class="w-full bg-white rounded-3xl shadow-xl shadow-emerald-900/5 border border-emerald-100 overflow-hidden animate-fade-up">
+        <!-- Colorful Top Banner -->
+        <div class="bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-600 p-6 sm:p-10 text-white relative overflow-hidden">
+          <div class="absolute -right-8 -bottom-10 text-white/10 text-9xl pointer-events-none">
+            <i class="fa-solid fa-mosque"></i>
+          </div>
+          <div class="inline-flex items-center gap-2 bg-white/20 backdrop-blur-sm px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold mb-4">
+            <span>🌙</span>
+            <span>Evaluasi Pembelajaran Interaktif</span>
+          </div>
+          <h2 class="text-2xl sm:text-4xl font-extrabold leading-tight mb-3">
+            Kuis Penyembelihan Hewan, Kurban, dan Akikah
+          </h2>
+          <p class="text-emerald-50 text-sm sm:text-base max-w-2xl leading-relaxed">
+            Uji pemahamanmu seputar syarat, rukun, tata cara penyembelihan syar'i, ketentuan hewan kurban, pelaksanaan akikah, serta nilai-nilai penerapannya dalam kehidupan sehari-hari.
+          </p>
+        </div>
+
+        <!-- Info Cards & Form -->
+        <div class="p-6 sm:p-10">
+          <!-- 3 Topic Pills -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 sm:gap-4 mb-8">
+            <div class="bg-emerald-50/80 border border-emerald-200/80 rounded-2xl p-4 flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-emerald-500 text-white flex items-center justify-center text-lg shrink-0 shadow-sm">
+                <i class="fa-solid fa-check-double"></i>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-emerald-700 uppercase">Materi 1</p>
+                <p class="text-sm font-bold text-slate-800">Penyembelihan Halal</p>
+              </div>
+            </div>
+
+            <div class="bg-amber-50/80 border border-amber-200/80 rounded-2xl p-4 flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-amber-500 text-white flex items-center justify-center text-lg shrink-0 shadow-sm">
+                <i class="fa-solid fa-hand-holding-heart"></i>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-amber-700 uppercase">Materi 2</p>
+                <p class="text-sm font-bold text-slate-800">Ibadah Kurban</p>
+              </div>
+            </div>
+
+            <div class="bg-sky-50/80 border border-sky-200/80 rounded-2xl p-4 flex items-center gap-3.5">
+              <div class="w-11 h-11 rounded-xl bg-sky-500 text-white flex items-center justify-center text-lg shrink-0 shadow-sm">
+                <i class="fa-solid fa-baby"></i>
+              </div>
+              <div>
+                <p class="text-xs font-bold text-sky-700 uppercase">Materi 3</p>
+                <p class="text-sm font-bold text-slate-800">Ibadah Akikah</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Aturan Singkat -->
+          <div class="bg-slate-50 border border-slate-200/80 rounded-2xl p-4 sm:p-5 mb-8 flex flex-wrap items-center justify-between gap-4 text-xs sm:text-sm text-slate-600">
+            <div class="flex items-center gap-2 font-semibold">
+              <i class="fa-solid fa-list-ol text-emerald-600 text-base"></i>
+              <span>20 Soal Pilihan Ganda</span>
+            </div>
+            <div class="flex items-center gap-2 font-semibold">
+              <i class="fa-solid fa-shuffle text-amber-600 text-base"></i>
+              <span>Opsi Jawaban Diacak Otomatis</span>
+            </div>
+            <div class="flex items-center gap-2 font-semibold">
+              <i class="fa-solid fa-lightbulb text-sky-600 text-base"></i>
+              <span>Pembahasan Langsung Setiap Soal</span>
+            </div>
+          </div>
+
+          <!-- Input Identitas Opsional -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8">
+            <div>
+              <label for="student-name" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                Nama Siswa <span class="text-slate-400 font-normal">(Opsional)</span>
+              </label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                  <i class="fa-solid fa-user"></i>
+                </span>
+                <input
+                  type="text"
+                  id="student-name"
+                  placeholder="Contoh: Ahmad Fauzan"
+                  class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label for="student-class" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+                Kelas <span class="text-slate-400 font-normal">(Opsional)</span>
+              </label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                  <i class="fa-solid fa-graduation-cap"></i>
+                </span>
+                <input
+                  type="text"
+                  id="student-class"
+                  placeholder="Contoh: IX-A"
+                  class="w-full pl-10 pr-4 py-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:bg-white transition"
+                />
+              </div>
+            </div>
+          </div>
+
+          <!-- Start Button -->
+          <button
+            id="btn-start"
+            class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 active:scale-[0.99] text-white font-extrabold text-base sm:text-lg shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-3 transition cursor-pointer"
+          >
+            <span>Mulai Kuis Sekarang</span>
+            <i class="fa-solid fa-arrow-right"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. QUIZ SCREEN -->
+      <section id="quiz-screen" class="hidden w-full bg-white rounded-3xl shadow-xl shadow-slate-900/5 border border-slate-200/80 overflow-hidden">
+        <!-- Progress Header -->
+        <div class="bg-slate-50 border-b border-slate-100 px-6 py-4 sm:px-8">
+          <div class="flex items-center justify-between gap-2 mb-2.5">
+            <div class="flex items-center gap-2">
+              <span id="question-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-emerald-100 text-emerald-800">
+                Soal 1 / 20
+              </span>
+              <span id="topic-badge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-bold bg-sky-100 text-sky-800">
+                Penyembelihan Hewan
+              </span>
+            </div>
+            <span id="progress-percent" class="text-xs font-bold text-slate-500">5%</span>
+          </div>
+          <!-- Progress Bar -->
+          <div class="w-full h-2.5 bg-slate-200 rounded-full overflow-hidden">
+            <div
+              id="progress-bar"
+              class="h-full bg-gradient-to-r from-emerald-500 via-teal-500 to-amber-500 rounded-full transition-all duration-500 ease-out"
+              style="width: 5%"
+            ></div>
+          </div>
+        </div>
+
+        <!-- Question & Options Area -->
+        <div id="question-container" class="p-6 sm:p-8 lg:p-10">
+          <!-- Pertanyaan -->
+          <h3 id="question-text" class="text-lg sm:text-xl font-bold text-slate-800 leading-relaxed whitespace-pre-line mb-6">
+            Memuat pertanyaan...
+          </h3>
+
+          <!-- Opsi Jawaban (A, B, C, D) -->
+          <div id="options-list" class="space-y-3.5">
+            <!-- Tombol opsi dirender via JavaScript -->
+          </div>
+
+          <!-- Kotak Pembahasan Instan (Muncul setelah menjawab) -->
+          <div id="feedback-box" class="hidden mt-6 rounded-2xl p-5 border transition-all animate-fade-up">
+            <div class="flex items-start gap-3.5">
+              <div id="feedback-icon" class="w-9 h-9 rounded-xl flex items-center justify-center text-white shrink-0 mt-0.5">
+                <i class="fa-solid fa-check"></i>
+              </div>
+              <div class="flex-1">
+                <h4 id="feedback-title" class="font-extrabold text-base mb-1">Jawaban Kamu Benar!</h4>
+                <p id="feedback-explanation" class="text-sm leading-relaxed text-slate-700">
+                  Penjelasan materi akan tampil di sini.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Tombol Navigasi Bawah -->
+          <div class="mt-8 pt-5 border-t border-slate-100 flex items-center justify-between gap-4">
+            <p class="text-xs text-slate-400 font-medium hidden sm:block">
+              <i class="fa-solid fa-circle-info mr-1"></i> Pilih salah satu jawaban di atas untuk melihat pembahasan.
+            </p>
+            <button
+              id="btn-next"
+              disabled
+              class="ml-auto w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-200 text-slate-400 font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 transition cursor-not-allowed"
+            >
+              <span id="btn-next-text">Soal Berikutnya</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. RESULT SCREEN -->
+      <section id="result-screen" class="hidden w-full bg-white rounded-3xl shadow-xl shadow-slate-900/5 border border-slate-200/80 overflow-hidden animate-fade-up">
+        <!-- Result Header Banner -->
+        <div id="result-banner" class="bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-600 p-6 sm:p-10 text-white text-center relative overflow-hidden">
+          <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-md text-3xl mb-4 shadow-inner">
+            <span id="result-emoji">🏆</span>
+          </div>
+          <p id="result-student-info" class="text-emerald-100 text-xs sm:text-sm font-bold uppercase tracking-wider mb-1">
+            Hasil Evaluasi Siswa
+          </p>
+          <h2 id="result-predicate" class="text-2xl sm:text-4xl font-extrabold mb-2">
+            Mumtaz! (Sangat Baik)
+          </h2>
+          <p id="result-message" class="text-emerald-50 text-sm sm:text-base max-w-xl mx-auto">
+            Masyaallah! Pemahamanmu tentang syariat penyembelihan hewan, kurban, dan akikah sangat luar biasa.
+          </p>
+        </div>
+
+        <!-- Score Summary Cards -->
+        <div class="p-6 sm:p-8 lg:p-10">
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mb-8">
+            <div class="bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 rounded-2xl p-4 text-center">
+              <span class="text-xs font-bold uppercase text-amber-700 block mb-1">Nilai Akhir</span>
+              <span id="final-score" class="text-3xl sm:text-4xl font-extrabold text-amber-600">100</span>
+            </div>
+
+            <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center">
+              <span class="text-xs font-bold uppercase text-emerald-700 block mb-1">Jawaban Benar</span>
+              <span id="final-correct" class="text-3xl sm:text-4xl font-extrabold text-emerald-600">20</span>
+            </div>
+
+            <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 text-center">
+              <span class="text-xs font-bold uppercase text-rose-700 block mb-1">Jawaban Salah</span>
+              <span id="final-wrong" class="text-3xl sm:text-4xl font-extrabold text-rose-600">0</span>
+            </div>
+
+            <div class="bg-sky-50 border border-sky-200 rounded-2xl p-4 text-center">
+              <span class="text-xs font-bold uppercase text-sky-700 block mb-1">Waktu Selesai</span>
+              <span id="final-time" class="text-2xl sm:text-3xl font-extrabold text-sky-600 leading-tight mt-1 block">02:15</span>
+            </div>
+          </div>
+
+          <!-- Filter & Header Review Jawaban -->
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
+            <h3 class="text-lg font-extrabold text-slate-800 flex items-center gap-2">
+              <i class="fa-solid fa-clipboard-list text-emerald-600"></i>
+              <span>Rekap &amp; Pembahasan Jawaban</span>
+            </h3>
+            <div class="flex items-center gap-2">
+              <button data-filter="all" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-white transition cursor-pointer">
+                Semua (20)
+              </button>
+              <button data-filter="wrong" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">
+                Salah (<span id="filter-wrong-count">0</span>)
+              </button>
+              <button data-filter="correct" class="filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer">
+                Benar (<span id="filter-correct-count">0</span>)
+              </button>
+            </div>
+          </div>
+
+          <!-- Daftar Review Soal -->
+          <div id="review-list" class="space-y-4 max-h-[440px] overflow-y-auto pr-1 mb-8">
+            <!-- Item review dirender via JavaScript -->
+          </div>
+
+          <!-- Tombol Ulangi Kuis -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <button
+              id="btn-restart"
+              class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-extrabold text-base shadow-lg shadow-emerald-600/25 flex items-center justify-center gap-3 transition cursor-pointer"
+            >
+              <i class="fa-solid fa-rotate-right"></i>
+              <span>Ulangi Kuis (Acak Ulang Opsi)</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="max-w-4xl w-full mx-auto text-center mt-8 text-xs text-slate-500">
+      <p>Media Pembelajaran Interaktif PAI • Materi Penyembelihan Hewan, Kurban, dan Akikah</p>
+    </footer>
+  </div>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // Bank Data 20 Soal Lengkap dengan Kunci, Distraktor, Kategori, dan Pembahasan
+    const quizDatabase = [
+      {
+        id: 1,
+        topic: "Penyembelihan Hewan",
+        question: "Dalam syariat Islam, proses mematikan hewan halal dinyatakan sah apabila memotong bagian-bagian tertentu pada leher. Bagian manakah yang wajib diputus saat penyembelihan?",
+        correct: "Saluran makanan, saluran napas, dan dua urat leher.",
+        distractors: [
+          "Saluran makanan, tulang leher, dan sumsum tulang belakang.",
+          "Saluran napas, pembuluh darah besar, dan tenggorokan bagian atas.",
+          "Dua urat leher, kerongkongan, dan saraf tulang belakang."
+        ],
+        explanation: "Penyembelihan secara syar'i dilakukan dengan memotong tiga saluran utama di leher: saluran makanan (mari'), saluran napas (hulqum), dan dua urat leher (wadajain) menggunakan alat yang tajam."
+      },
+      {
+        id: 2,
+        topic: "Penyembelihan Hewan",
+        question: "Berdasarkan Q.S. Al-Ma'idah ayat 3, hewan sembelihan yang halal secara zatnya dapat berubah menjadi haram dikonsumsi apabila terjadi kondisi tertentu, yaitu...",
+        correct: "Disembelih bukan atas nama Allah SWT.",
+        distractors: [
+          "Disembelih pada malam hari tanpa penerangan.",
+          "Tidak dihadapkan ke arah kiblat saat disembelih.",
+          "Disembelih menggunakan pisau selain bahan besi."
+        ],
+        explanation: "Dalam Q.S. Al-Ma'idah ayat 3 ditegaskan bahwa diharamkan memakan bangkai, darah, daging babi, dan hewan yang disembelih bukan atas nama Allah SWT."
+      },
+      {
+        id: 3,
+        topic: "Penyembelihan Hewan",
+        question: "Seorang jagal menyembelih seekor sapi menggunakan bilah logam yang sangat tajam, namun saat proses berlangsung ia lupa membaca basmalah secara sengaja. Bagaimana status rukun penyembelihan tersebut?",
+        correct: "Tidak sah karena meninggalkan salah satu dari lima rukun penyembelihan.",
+        distractors: [
+          "Tetap sah asalkan pisau yang digunakan sangat tajam dan tidak menyiksa.",
+          "Tetap sah karena membaca basmalah hanya bersifat sunah.",
+          "Sah apabila diganti dengan membaca takbir setelah hewan mati."
+        ],
+        explanation: "Membaca basmalah termasuk salah satu dari lima rukun penyembelihan (penyembelih, hewan, alat penyembelih, memotong saluran disyaratkan, dan membaca basmalah)."
+      },
+      {
+        id: 4,
+        topic: "Penyembelihan Hewan",
+        question: "Dalam situasi darurat di hutan tanpa pisau logam, seorang pemburu menemukan benda-benda tajam di sekitarnya. Manakah alat yang tetap dilarang digunakan untuk menyembelih hewan?",
+        correct: "Taring atau kuku hewan.",
+        distractors: [
+          "Batu tajam yang diasah.",
+          "Bilah bambu yang diruncingkan.",
+          "Pecahan kaca yang bersih dan tajam."
+        ],
+        explanation: "Syarat alat penyembelih adalah benda tajam yang dapat mengalirkan darah dan memutus urat leher, namun dilarang menggunakan gigi (taring) atau kuku."
+      },
+      {
+        id: 5,
+        topic: "Penyembelihan Hewan",
+        question: "Setelah leher kambing dipotong dengan sekali gerakan efektif, panitia penyembelihan segera menguliti tubuh kambing tersebut padahal kakinya masih bergerak-gerak kuat. Tindakan panitia ini melanggar tata cara penyembelihan karena...",
+        correct: "Menguliti hewan hanya boleh dilakukan setelah hewan benar-benar mati.",
+        distractors: [
+          "Menguliti hewan harus menunggu darah membeku terlebih dahulu.",
+          "Menguliti hewan hanya boleh dilakukan oleh jagal utama.",
+          "Hewan harus dimandikan sebelum dikuliti."
+        ],
+        explanation: "Dalam tata cara penyembelihan Islam, setelah darah keluar sempurna, penyembelih wajib menunggu hingga hewan benar-benar mati sebelum mengulitinya agar tidak menyiksa hewan."
+      },
+      {
+        id: 6,
+        topic: "Penyembelihan Hewan",
+        question: "Manakah urutan tata cara penyembelihan hewan yang paling tepat sesuai adab dan syariat Islam?",
+        correct: "Menajamkan pisau, menghadap kiblat, membaca basmalah, memotong 3 saluran, membiarkan darah keluar.",
+        distractors: [
+          "Menghadap kiblat, memotong 3 saluran, membaca basmalah, menajamkan pisau, menguliti hewan.",
+          "Membaca basmalah, menajamkan pisau, memotong saluran napas, menguliti, menghadap kiblat.",
+          "Menajamkan pisau, memotong 3 saluran, menghadap kiblat, membaca basmalah, menguliti hewan."
+        ],
+        explanation: "Urutan tata cara penyembelihan adalah: menajamkan pisau, tidak menyiksa hewan, menghadapkan ke kiblat, membaca basmalah/takbir, memotong 3 saluran sekali gerakan, membiarkan darah keluar, lalu menguliti setelah mati."
+      },
+      {
+        id: 7,
+        topic: "Ibadah Kurban",
+        question: "Perintah berkurban dalam Al-Qur'an dirangkaikan langsung dengan perintah mendirikan salat sebagai bentuk pendekatan diri kepada Allah SWT. Dalil yang memuat perintah tersebut adalah...",
+        correct: "Q.S. Al-Kautsar ayat 2.",
+        distractors: [
+          "Q.S. Al-Ma'idah ayat 3.",
+          "Q.S. Al-Hajj ayat 37.",
+          "Q.S. Al-Ikhlas ayat 2."
+        ],
+        explanation: "Allah berfirman dalam Q.S. Al-Kautsar ayat 2: 'Maka laksanakanlah salat karena Tuhanmu dan berkurbanlah' (Fashalli lirabbika wanhar)."
+      },
+      {
+        id: 8,
+        topic: "Ibadah Kurban",
+        question: "Pak Ahmad memiliki kelapangan rezeki pada bulan Zulhijah. Bagaimana hukum melaksanakan ibadah kurban bagi Pak Ahmad?",
+        correct: "Sunah muakkadah bagi muslim yang mampu.",
+        distractors: [
+          "Wajib ain bagi setiap kepala keluarga.",
+          "Fardu kifayah bagi seluruh warga desa.",
+          "Mubah atau boleh ditinggalkan tanpa anjuran khusus."
+        ],
+        explanation: "Hukum melaksanakan ibadah kurban adalah sunah muakkadah (sunah yang sangat dianjurkan) bagi umat Islam yang memiliki kemampuan harta."
+      },
+      {
+        id: 9,
+        topic: "Ibadah Kurban",
+        question: "Panitia kurban masjid memeriksa empat ekor hewan ternak yang diserahkan oleh warga:\n1. Unta berumur 4 tahun\n2. Sapi berumur 2,5 tahun\n3. Kambing berumur 1 tahun\n4. Domba berumur 7 bulan dan tampak layak\n\nHewan manakah yang TIDAK memenuhi syarat umur minimal kurban?",
+        correct: "Unta berumur 4 tahun.",
+        distractors: [
+          "Sapi berumur 2,5 tahun.",
+          "Kambing berumur 1 tahun.",
+          "Domba berumur 7 bulan dan tampak layak."
+        ],
+        explanation: "Syarat umur minimal hewan kurban: Unta minimal 5 tahun, Sapi/Kerbau minimal 2 tahun, Kambing minimal 1 tahun, dan Domba minimal 6 bulan (jika telah tampak layak). Jadi unta 4 tahun belum mencukupi."
+      },
+      {
+        id: 10,
+        topic: "Ibadah Kurban",
+        question: "Keluarga Bu Rina berencana menyembelih hewan kurban pada tanggal 13 Zulhijah pukul 19.30 malam setelah salat Isya. Bagaimana status waktu pelaksanaan kurban tersebut?",
+        correct: "Tidak sah sebagai kurban karena waktu pelaksanaan berakhir saat matahari terbenam tanggal 13 Zulhijah.",
+        distractors: [
+          "Sah karena masih berada pada tanggal 13 Zulhijah hingga tengah malam.",
+          "Sah asalkan dagingnya langsung dibagikan pada malam itu juga.",
+          "Makruh tetapi tetap dihitung sebagai pahala kurban penuh."
+        ],
+        explanation: "Waktu penyembelihan kurban dimulai setelah salat Iduladha tanggal 10 Zulhijah hingga terbenam matahari (Magrib) tanggal 13 Zulhijah (akhir hari tasyrik)."
+      },
+      {
+        id: 11,
+        topic: "Ibadah Kurban",
+        question: "Selain menumbuhkan kepedulian sosial dan mempererat ukhuwah Islamiyah, pelaksanaan ibadah kurban memiliki dimensi sejarah keimanan yang mendalam, yaitu...",
+        correct: "Meneladani ketakwaan dan ketaatan Nabi Ibrahim a.s. serta Nabi Ismail a.s.",
+        distractors: [
+          "Mengenang peristiwa hijrah Nabi Muhammad saw. ke Madinah.",
+          "Memperingati turunnya wahyu pertama di Gua Hira.",
+          "Meneladani kesabaran Nabi Ayyub a.s. saat diuji penyakit."
+        ],
+        explanation: "Salah satu hikmah utama kurban adalah meneladani ketakwaan, keikhlasan, dan ketaatan luar biasa dari Nabi Ibrahim a.s. dan putranya Nabi Ismail a.s. terhadap perintah Allah SWT."
+      },
+      {
+        id: 12,
+        topic: "Ibadah Akikah",
+        question: "Berdasarkan hadis riwayat Ahmad, Abu Dawud, dan Tirmizi tentang akikah, terdapat tiga rangkaian amalan yang disyariatkan pada hari ketujuh kelahiran bayi, yaitu...",
+        correct: "Menyembelih kambing, mencukur rambut bayi, dan memberi nama.",
+        distractors: [
+          "Menyembelih kambing, mengadakan walimah besar, dan mengkhitan bayi.",
+          "Mencukur rambut bayi, menyedekahkan emas, dan menyembelih unta.",
+          "Memberi nama, mendoakan bayi, dan menyembelih sapi."
+        ],
+        explanation: "Rasulullah saw. bersabda bahwa setiap anak tergadai dengan akikahnya: disembelihkan kambing pada hari ketujuh, dicukur rambutnya, dan diberi nama yang baik."
+      },
+      {
+        id: 13,
+        topic: "Ibadah Akikah",
+        question: "Pak Budi dan Bu Siti baru saja dikaruniai bayi kembar yang terdiri dari satu anak laki-laki dan satu anak perempuan. Jika mereka mampu melaksanakan akikah secara sempurna, berapa jumlah kambing yang harus disiapkan?",
+        correct: "3 ekor kambing.",
+        distractors: [
+          "2 ekor kambing.",
+          "4 ekor kambing.",
+          "1 ekor kambing besar."
+        ],
+        explanation: "Ketentuan akikah adalah 2 ekor kambing yang sepadan untuk anak laki-laki dan 1 ekor kambing untuk anak perempuan. Maka totalnya 2 + 1 = 3 ekor kambing."
+      },
+      {
+        id: 14,
+        topic: "Ibadah Akikah",
+        question: "Seorang bayi lahir pada hari Senin. Orang tuanya belum memiliki kecukupan biaya untuk melaksanakan akikah pada hari ke-7 setelah kelahiran. Kapan waktu alternatif yang dianjurkan bagi orang tua tersebut?",
+        correct: "Hari ke-14 atau ke-21 setelah kelahiran.",
+        distractors: [
+          "Hari ke-10 atau ke-13 Zulhijah.",
+          "Hari ke-30 atau ke-40 setelah kelahiran.",
+          "Kapan saja pada bulan Ramadan berikutnya."
+        ],
+        explanation: "Waktu utama pelaksanaan akikah adalah hari ke-7 setelah kelahiran. Jika orang tua belum mampu, dapat dilaksanakan pada hari ke-14 atau hari ke-21."
+      },
+      {
+        id: 15,
+        topic: "Ibadah Akikah",
+        question: "Perhatikan pernyataan berikut mengenai ibadah akikah:\n1. Dilaksanakan sebagai ungkapan syukur atas kelahiran anak\n2. Hewan yang digunakan boleh berupa sapi atau kerbau\n3. Hukumnya sunah muakkadah bagi orang tua yang mampu\n4. Dilaksanakan sekali dalam kehidupan seorang anak\n\nPernyataan yang tepat ditunjukkan oleh nomor...",
+        correct: "1, 3, dan 4.",
+        distractors: [
+          "1, 2, dan 3.",
+          "2, 3, dan 4.",
+          "1, 2, dan 4."
+        ],
+        explanation: "Akikah merupakan ibadah syukur atas kelahiran anak (1), hukumnya sunah muakkadah bagi orang tua mampu (3), dan dilaksanakan sekali dalam kehidupan anak (4). Hewan akikah adalah kambing atau domba (bukan sapi/kerbau)."
+      },
+      {
+        id: 16,
+        topic: "Perbandingan Ibadah",
+        question: "Perbedaan mendasar antara ibadah kurban dan akikah dari segi sasaran dan frekuensi pelaksanaannya adalah...",
+        correct: "Kurban merupakan ibadah tahunan, sedangkan akikah dilaksanakan sekali dalam kehidupan anak.",
+        distractors: [
+          "Kurban dilaksanakan sekali seumur hidup, sedangkan akikah dilaksanakan setiap tahun.",
+          "Keduanya merupakan ibadah tahunan yang wajib dilakukan setiap bulan Zulhijah.",
+          "Akikah ditujukan untuk seluruh umat Islam, sedangkan kurban khusus untuk bayi."
+        ],
+        explanation: "Dilihat dari sasaran dan frekuensinya, kurban disyariatkan sebagai ibadah tahunan setiap Iduladha, sedangkan akikah dilaksanakan sekali dalam kehidupan seorang anak."
+      },
+      {
+        id: 17,
+        topic: "Perbandingan Ibadah",
+        question: "Jika ditinjau dari aspek tujuan dan jenis hewan yang disembelih, manakah perbandingan antara kurban dan akikah yang paling akurat?",
+        correct: "Kurban bertujuan mendekatkan diri pada Iduladha dengan unta, sapi, kerbau, kambing, atau domba; akikah bertujuan syukur kelahiran dengan kambing atau domba.",
+        distractors: [
+          "Kurban bertujuan syukur kelahiran dengan sapi atau unta; akikah bertujuan mendekatkan diri pada Iduladha dengan kambing.",
+          "Kurban dan akikah sama-sama bertujuan untuk syukur kelahiran dan hanya boleh menggunakan kambing atau domba.",
+          "Kurban hanya boleh menggunakan sapi atau unta, sedangkan akikah boleh menggunakan semua jenis hewan ternak."
+        ],
+        explanation: "Kurban bertujuan mendekatkan diri kepada Allah pada Iduladha dengan pilihan hewan unta, sapi, kerbau, kambing, atau domba. Akikah bertujuan ungkapan syukur atas kelahiran anak dengan hewan kambing atau domba."
+      },
+      {
+        id: 18,
+        topic: "Implementasi Kehidupan",
+        question: "Dalam Q.S. Al-Hajj ayat 37 ditegaskan: 'Sesungguhnya daging-daging dan darah-darah (hewan kurban) itu tidak akan sampai kepada Allah, tetapi yang sampai kepada-Nya adalah...' Nilai utama yang dimaksud dalam ayat tersebut adalah...",
+        correct: "Ketakwaan kamu.",
+        distractors: [
+          "Keikhlasan panitia.",
+          "Jumlah hewan yang disembelih.",
+          "Kebersihan tempat penyembelihan."
+        ],
+        explanation: "Q.S. Al-Hajj ayat 37 menegaskan bahwa bukan daging atau darah hewan yang sampai kepada Allah, melainkan ketakwaan dan keikhlasan dari orang yang berkurban."
+      },
+      {
+        id: 19,
+        topic: "Implementasi Kehidupan",
+        question: "Panitia kurban di suatu sekolah membuat lubang penampungan khusus untuk darah dan kotoran hewan agar tidak mencemari selokan serta membersihkan halaman sekolah segera setelah penyembelihan selesai. Sikap panitia ini mencerminkan implementasi nilai...",
+        correct: "Menjaga lingkungan dengan mengelola limbah secara baik dan bersih.",
+        distractors: [
+          "Taat kepada Allah dengan memperbanyak jumlah hewan sembelihan.",
+          "Peduli sesama dengan membagikan daging secara merata.",
+          "Meneladani tata cara menguliti hewan yang tepat."
+        ],
+        explanation: "Mengelola limbah penyembelihan dengan baik serta menjaga kebersihan lingkungan sekitar merupakan wujud nyata implementasi nilai menjaga lingkungan."
+      },
+      {
+        id: 20,
+        topic: "Implementasi Kehidupan",
+        question: "Ibadah penyembelihan hewan, kurban, dan akikah mengajarkan keseimbangan hubungan vertikal dan horizontal. Manakah pasangan nilai implementasi yang paling tepat menggambarkan keseimbangan tersebut?",
+        correct: "Taat kepada Allah SWT serta peduli kepada sesama dan menjaga lingkungan.",
+        distractors: [
+          "Menajamkan pisau sembelihan serta memilih hewan yang paling mahal.",
+          "Mencukur rambut bayi serta memberi nama yang indah.",
+          "Menghadapkan hewan ke kiblat serta menguliti hewan setelah mati."
+        ],
+        explanation: "Ketiga ibadah ini mengajarkan keseimbangan hubungan vertikal berupa ketaatan kepada Allah SWT (hablum minallah) serta hubungan horizontal berupa kepedulian kepada sesama dan menjaga lingkungan (hablum minannas & alam)."
+      }
+    ];
+
+    // State Aplikasi
+    let shuffledQuestions = [];
+    let currentIndex = 0;
+    let score = 0;
+    let userAnswers = [];
+    let hasAnsweredCurrent = false;
+    let timerInterval = null;
+    let elapsedSeconds = 0;
+    let studentName = "";
+    let studentClass = "";
+
+    // Elemen DOM
+    const startScreen = document.getElementById("start-screen");
+    const quizScreen = document.getElementById("quiz-screen");
+    const resultScreen = document.getElementById("result-screen");
+    const headerStats = document.getElementById("header-stats");
+
+    const btnStart = document.getElementById("btn-start");
+    const btnNext = document.getElementById("btn-next");
+    const btnNextText = document.getElementById("btn-next-text");
+    const btnRestart = document.getElementById("btn-restart");
+
+    const questionBadge = document.getElementById("question-badge");
+    const topicBadge = document.getElementById("topic-badge");
+    const progressPercent = document.getElementById("progress-percent");
+    const progressBar = document.getElementById("progress-bar");
+    const questionText = document.getElementById("question-text");
+    const optionsList = document.getElementById("options-list");
+
+    const feedbackBox = document.getElementById("feedback-box");
+    const feedbackIcon = document.getElementById("feedback-icon");
+    const feedbackTitle = document.getElementById("feedback-title");
+    const feedbackExplanation = document.getElementById("feedback-explanation");
+
+    const timerDisplay = document.getElementById("timer-display");
+    const liveScoreDisplay = document.getElementById("live-score");
+
+    // Fungsi Utilitas: Fisher-Yates Shuffle
+    function shuffleArray(array) {
+      const cloned = [...array];
+      for (let i = cloned.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cloned[i], cloned[j]] = [cloned[j], cloned[i]];
+      }
+      return cloned;
+    }
+
+    // Format Waktu MM:SS
+    function formatTime(totalSeconds) {
+      const mins = Math.floor(totalSeconds / 60).toString().padStart(2, "0");
+      const secs = (totalSeconds % 60).toString().padStart(2, "0");
+      return `${mins}:${secs}`;
+    }
+
+    // Mulai Timer
+    function startTimer() {
+      stopTimer();
+      elapsedSeconds = 0;
+      timerDisplay.textContent = "00:00";
+      timerInterval = setInterval(() => {
+        elapsedSeconds++;
+        timerDisplay.textContent = formatTime(elapsedSeconds);
+      }, 1000);
+    }
+
+    // Hentikan Timer
+    function stopTimer() {
+      if (timerInterval) {
+        clearInterval(timerInterval);
+        timerInterval = null;
+      }
+    }
+
+    // Menentukan warna badge topik
+    function getTopicBadgeStyle(topic) {
+      if (topic.includes("Penyembelihan")) {
+        return "bg-emerald-100 text-emerald-800";
+      } else if (topic.includes("Kurban")) {
+        return "bg-amber-100 text-amber-800";
+      } else if (topic.includes("Akikah")) {
+        return "bg-sky-100 text-sky-800";
+      } else if (topic.includes("Perbandingan")) {
+        return "bg-purple-100 text-purple-800";
+      }
+      return "bg-teal-100 text-teal-800";
+    }
+
+    // Inisialisasi & Mulai Kuis
+    function initQuiz() {
+      studentName = document.getElementById("student-name").value.trim();
+      studentClass = document.getElementById("student-class").value.trim();
+
+      // Siapkan soal dengan urutan tetap (1-20) namun opsi jawaban A, B, C, D diacak setiap mulai
+      shuffledQuestions = quizDatabase.map((item) => {
+        const allOptions = [
+          { text: item.correct, isCorrect: true },
+          ...item.distractors.map((d) => ({ text: d, isCorrect: false }))
+        ];
+        return {
+          ...item,
+          options: shuffleArray(allOptions)
+        };
+      });
+
+      currentIndex = 0;
+      score = 0;
+      userAnswers = [];
+      liveScoreDisplay.textContent = "0";
+
+      startScreen.classList.add("hidden");
+      resultScreen.classList.add("hidden");
+      quizScreen.classList.remove("hidden");
+      headerStats.classList.remove("hidden");
+      headerStats.classList.add("flex");
+
+      startTimer();
+      renderQuestion();
+    }
+
+    // Render Soal Saat Ini
+    function renderQuestion() {
+      hasAnsweredCurrent = false;
+      const currentQ = shuffledQuestions[currentIndex];
+      const totalQ = shuffledQuestions.length;
+      const percent = Math.round(((currentIndex + 1) / totalQ) * 100);
+
+      // Update Header Progress
+      questionBadge.textContent = `Soal ${currentIndex + 1} / ${totalQ}`;
+      topicBadge.textContent = currentQ.topic;
+      topicBadge.className = `inline-flex items-center px-3 py-1 rounded-full text-xs font-bold ${getTopicBadgeStyle(currentQ.topic)}`;
+      progressPercent.textContent = `${percent}%`;
+      progressBar.style.width = `${percent}%`;
+
+      // Animasi container
+      const qContainer = document.getElementById("question-container");
+      qContainer.classList.remove("animate-fade-up");
+      void qContainer.offsetWidth; // trigger reflow
+      qContainer.classList.add("animate-fade-up");
+
+      // Set Pertanyaan
+      questionText.textContent = currentQ.question;
+
+      // Reset Feedback & Next Button
+      feedbackBox.classList.add("hidden");
+      btnNext.disabled = true;
+      btnNext.className = "ml-auto w-full sm:w-auto px-7 py-3.5 rounded-xl bg-slate-200 text-slate-400 font-bold text-sm sm:text-base flex items-center justify-center gap-2.5 transition cursor-not-allowed";
+      btnNextText.textContent = currentIndex === totalQ - 1 ? "Lihat Hasil Akhir" : "Soal Berikutnya";
+
+      // Render Opsi A, B, C, D
+      const letters = ["A", "B", "C", "D"];
+      optionsList.innerHTML = "";
+
+      currentQ.options.forEach((opt, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "option-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-emerald-400 hover:bg-emerald-50/40 transition-all flex items-center gap-4 group cursor-pointer";
+        btn.innerHTML = `
+          <span class="option-letter w-10 h-10 rounded-xl bg-slate-100 group-hover:bg-emerald-500 group-hover:text-white text-slate-700 font-extrabold text-sm flex items-center justify-center shrink-0 transition-colors">
+            ${letters[idx]}
+          </span>
+          <span class="option-text text-sm sm:text-base font-semibold text-slate-700 group-hover:text-slate-900 leading-snug flex-1">
+            ${opt.text}
+          </span>
+          <span class="option-status text-lg shrink-0 hidden"></span>
+        `;
+
+        btn.addEventListener("click", () => handleSelectOption(idx, btn));
+        optionsList.appendChild(btn);
+      });
+    }
+
+    // Menangani Pilihan Jawaban Siswa
+    function handleSelectOption(selectedIdx, selectedBtn) {
+      if (hasAnsweredCurrent) return;
+      hasAnsweredCurrent = true;
+
+      const currentQ = shuffledQuestions[currentIndex];
+      const chosenOption = currentQ.options[selectedIdx];
+      const isCorrect = chosenOption.isCorrect;
+
+      // Hitung skor (20 soal x 5 poin = 100)
+      if (isCorrect) {
+        score += 5;
+        liveScoreDisplay.textContent = score;
+      }
+
+      // Simpan riwayat jawaban untuk rekap akhir
+      userAnswers.push({
+        questionNumber: currentIndex + 1,
+        topic: currentQ.topic,
+        question: currentQ.question,
+        chosenText: chosenOption.text,
+        correctText: currentQ.correct,
+        isCorrect: isCorrect,
+        explanation: currentQ.explanation
+      });
+
+      // Highlight semua tombol opsi
+      const allButtons = optionsList.querySelectorAll(".option-btn");
+      allButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove("hover:border-emerald-400", "hover:bg-emerald-50/40", "cursor-pointer");
+        btn.classList.add("cursor-default");
+
+        const optData = currentQ.options[idx];
+        const letterSpan = btn.querySelector(".option-letter");
+        const statusSpan = btn.querySelector(".option-status");
+
+        if (optData.isCorrect) {
+          // Kunci jawaban benar selalu ditandai hijau
+          btn.classList.remove("border-slate-200", "bg-white");
+          btn.classList.add("border-emerald-500", "bg-emerald-50", "animate-pop");
+          letterSpan.classList.remove("bg-slate-100", "text-slate-700");
+          letterSpan.classList.add("bg-emerald-500", "text-white");
+          statusSpan.innerHTML = `<i class="fa-solid fa-circle-check text-emerald-600"></i>`;
+          statusSpan.classList.remove("hidden");
+        } else if (idx === selectedIdx && !isCorrect) {
+          // Pilihan siswa yang salah ditandai merah
+          btn.classList.remove("border-slate-200", "bg-white");
+          btn.classList.add("border-rose-500", "bg-rose-50");
+          letterSpan.classList.remove("bg-slate-100", "text-slate-700");
+          letterSpan.classList.add("bg-rose-500", "text-white");
+          statusSpan.innerHTML = `<i class="fa-solid fa-circle-xmark text-rose-600"></i>`;
+          statusSpan.classList.remove("hidden");
+        } else {
+          // Opsi lain dibuat agak redup
+          btn.classList.add("opacity-60");
+        }
+      });
+
+      // Tampilkan Kotak Pembahasan Instan
+      feedbackBox.classList.remove("hidden", "bg-emerald-50", "border-emerald-200", "bg-rose-50", "border-rose-200");
+      if (isCorrect) {
+        feedbackBox.classList.add("bg-emerald-50/90", "border-emerald-200");
+        feedbackIcon.className = "w-9 h-9 rounded-xl bg-emerald-500 flex items-center justify-center text-white shrink-0 mt-0.5";
+        feedbackIcon.innerHTML = `<i class="fa-solid fa-check"></i>`;
+        feedbackTitle.className = "font-extrabold text-base text-emerald-800 mb-1";
+        feedbackTitle.textContent = "Masyaallah, Jawabanmu Benar! (+5 Poin)";
+      } else {
+        feedbackBox.classList.add("bg-rose-50/90", "border-rose-200");
+        feedbackIcon.className = "w-9 h-9 rounded-xl bg-rose-500 flex items-center justify-center text-white shrink-0 mt-0.5";
+        feedbackIcon.innerHTML = `<i class="fa-solid fa-xmark"></i>`;
+        feedbackTitle.className = "font-extrabold text-base text-rose-800 mb-1";
+        feedbackTitle.textContent = "Kurang Tepat! Simak Pembahasannya:";
+      }
+      feedbackExplanation.textContent = currentQ.explanation;
+
+      // Aktifkan tombol Lanjut
+      btnNext.disabled = false;
+      btnNext.className = "ml-auto w-full sm:w-auto px-7 py-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm sm:text-base shadow-md shadow-emerald-600/20 flex items-center justify-center gap-2.5 transition cursor-pointer";
+    }
+
+    // Pindah ke Soal Berikutnya atau Layar Hasil
+    function handleNext() {
+      if (!hasAnsweredCurrent) return;
+      if (currentIndex < shuffledQuestions.length - 1) {
+        currentIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    // Tampilkan Layar Hasil Akhir
+    function showResults() {
+      stopTimer();
+      quizScreen.classList.add("hidden");
+      headerStats.classList.add("hidden");
+      headerStats.classList.remove("flex");
+      resultScreen.classList.remove("hidden");
+
+      const correctCount = userAnswers.filter((a) => a.isCorrect).length;
+      const wrongCount = userAnswers.length - correctCount;
+
+      // Identitas Siswa
+      const infoEl = document.getElementById("result-student-info");
+      if (studentName && studentClass) {
+        infoEl.textContent = `${studentName} • Kelas ${studentClass}`;
+      } else if (studentName) {
+        infoEl.textContent = `Peserta: ${studentName}`;
+      } else if (studentClass) {
+        infoEl.textContent = `Kelas ${studentClass}`;
+      } else {
+        infoEl.textContent = "Hasil Evaluasi Pembelajaran PAI";
+      }
+
+      // Predikat Nilai & Warna Banner
+      const bannerEl = document.getElementById("result-banner");
+      const emojiEl = document.getElementById("result-emoji");
+      const predicateEl = document.getElementById("result-predicate");
+      const messageEl = document.getElementById("result-message");
+
+      if (score >= 90) {
+        bannerEl.className = "bg-gradient-to-r from-emerald-600 via-teal-600 to-sky-600 p-6 sm:p-10 text-white text-center relative overflow-hidden";
+        emojiEl.textContent = "🏆";
+        predicateEl.textContent = "Mumtaz! (Istimewa)";
+        messageEl.textContent = "Luar biasa! Pemahamanmu terhadap syariat penyembelihan hewan, kurban, dan akikah sangat mendalam.";
+      } else if (score >= 75) {
+        bannerEl.className = "bg-gradient-to-r from-teal-600 via-emerald-600 to-amber-500 p-6 sm:p-10 text-white text-center relative overflow-hidden";
+        emojiEl.textContent = "🌟";
+        predicateEl.textContent = "Jayyid Jiddan! (Sangat Baik)";
+        messageEl.textContent = "Bagus sekali! Sebagian besar materi sudah kamu kuasai dengan tepat. Tingkatkan lagi ketelitianmu!";
+      } else if (score >= 60) {
+        bannerEl.className = "bg-gradient-to-r from-amber-500 via-orange-500 to-teal-600 p-6 sm:p-10 text-white text-center relative overflow-hidden";
+        emojiEl.textContent = "👍";
+        predicateEl.textContent = "Jayyid (Baik)";
+        messageEl.textContent = "Cukup baik! Pelajari kembali pembahasan soal yang masih keliru agar pemahamanmu semakin mantap.";
+      } else {
+        bannerEl.className = "bg-gradient-to-r from-rose-600 via-orange-600 to-amber-600 p-6 sm:p-10 text-white text-center relative overflow-hidden";
+        emojiEl.textContent = "📚";
+        predicateEl.textContent = "Perlu Belajar Lagi";
+        messageEl.textContent = "Jangan berkecil hati! Baca kembali rangkuman materi dan pembahasan di bawah ini, lalu coba ulangi kuisnya.";
+      }
+
+      // Angka Statistik
+      document.getElementById("final-score").textContent = score;
+      document.getElementById("final-correct").textContent = correctCount;
+      document.getElementById("final-wrong").textContent = wrongCount;
+      document.getElementById("final-time").textContent = formatTime(elapsedSeconds);
+      document.getElementById("filter-wrong-count").textContent = wrongCount;
+      document.getElementById("filter-correct-count").textContent = correctCount;
+
+      renderReviewList("all");
+    }
+
+    // Render Daftar Rekap Jawaban
+    function renderReviewList(filterType) {
+      const reviewList = document.getElementById("review-list");
+      reviewList.innerHTML = "";
+
+      const filtered = userAnswers.filter((item) => {
+        if (filterType === "correct") return item.isCorrect;
+        if (filterType === "wrong") return !item.isCorrect;
+        return true;
+      });
+
+      if (filtered.length === 0) {
+        reviewList.innerHTML = `
+          <div class="text-center py-8 bg-slate-50 rounded-2xl border border-slate-200 text-slate-500 text-sm font-medium">
+            Tidak ada soal pada kategori filter ini.
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach((item) => {
+        const card = document.createElement("div");
+        card.className = `p-4 sm:p-5 rounded-2xl border ${
+          item.isCorrect ? "bg-emerald-50/40 border-emerald-200" : "bg-rose-50/40 border-rose-200"
+        }`;
+
+        card.innerHTML = `
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="text-xs font-extrabold px-2.5 py-1 rounded-lg ${
+              item.isCorrect ? "bg-emerald-100 text-emerald-800" : "bg-rose-100 text-rose-800"
+            }">
+              Soal #${item.questionNumber} • ${item.isCorrect ? "Benar" : "Salah"}
+            </span>
+            <span class="text-xs font-semibold text-slate-500">${item.topic}</span>
+          </div>
+          <p class="text-sm font-bold text-slate-800 whitespace-pre-line mb-3">${item.question}</p>
+          <div class="space-y-1.5 text-xs sm:text-sm mb-3">
+            <p class="${item.isCorrect ? "text-emerald-700 font-bold" : "text-rose-700 font-bold"}">
+              <i class="fa-solid ${item.isCorrect ? "fa-check-circle" : "fa-times-circle"} mr-1.5"></i>
+              Jawabanmu: ${item.chosenText}
+            </p>
+            ${
+              !item.isCorrect
+                ? `<p class="text-emerald-700 font-bold">
+                    <i class="fa-solid fa-check-circle mr-1.5"></i>
+                    Kunci Jawaban: ${item.correctText}
+                  </p>`
+                : ""
+            }
+          </div>
+          <div class="bg-white/80 border border-slate-200/80 rounded-xl p-3 text-xs text-slate-600 leading-relaxed">
+            <strong class="text-slate-800">Pembahasan:</strong> ${item.explanation}
+          </div>
+        `;
+        reviewList.appendChild(card);
+      });
+    }
+
+    // Event Listeners
+    btnStart.addEventListener("click", initQuiz);
+    btnNext.addEventListener("click", handleNext);
+    btnRestart.addEventListener("click", initQuiz);
+
+    // Filter Rekap Jawaban
+    document.querySelectorAll(".filter-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".filter-btn").forEach((b) => {
+          b.className = "filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-100 text-slate-600 hover:bg-slate-200 transition cursor-pointer";
+        });
+        btn.className = "filter-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-slate-800 text-white transition cursor-pointer";
+        renderReviewList(btn.dataset.filter);
+      });
+    });
+  </script>
+</body>
+</html>

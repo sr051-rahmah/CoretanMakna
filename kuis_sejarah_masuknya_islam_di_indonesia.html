@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kuis Interaktif: Sejarah Masuknya Islam di Indonesia</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans & Fredoka untuk nuansa ceria namun mudah dibaca -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: linear-gradient(135deg, #064E3B 0%, #047857 45%, #0284C7 100%);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    .font-display {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Animasi latar belakang ombak & bintang lembut */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-12px) rotate(3deg); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.94) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20% { transform: translateX(-8px); }
+      40% { transform: translateX(8px); }
+      60% { transform: translateX(-6px); }
+      80% { transform: translateX(6px); }
+    }
+
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    .animate-pop {
+      animation: popIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    .animate-shake {
+      animation: shake 0.45s ease-in-out;
+    }
+
+    /* Gaya tombol 3D ceria */
+    .btn-3d {
+      transition: all 0.15s ease;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.2);
+    }
+    .btn-3d:active:not(:disabled) {
+      transform: translateY(4px);
+      box-shadow: 0 2px 0 rgba(0, 0, 0, 0.2);
+    }
+
+    /* Gaya kartu opsi jawaban */
+    .option-card {
+      transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+      border-width: 3px;
+    }
+    .option-card:hover:not(:disabled) {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.12);
+    }
+    .option-card:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    /* Pola dekoratif Islami & Maritim halus */
+    .bg-pattern {
+      background-image: radial-gradient(rgba(255, 255, 255, 0.12) 2px, transparent 2px);
+      background-size: 28px 28px;
+    }
+  </style>
+</head>
+<body class="bg-pattern text-slate-800 flex items-center justify-center p-4 sm:p-6 md:p-8">
+
+  <!-- Dekorasi Ikon Mengambang di Latar Belakang -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <i class="fa-solid fa-ship text-white/10 text-7xl sm:text-9xl absolute top-10 left-8 animate-float"></i>
+    <i class="fa-solid fa-compass text-amber-300/15 text-7xl sm:text-8xl absolute bottom-12 right-10 animate-float" style="animation-delay: 1.5s;"></i>
+    <i class="fa-solid fa-mosque text-emerald-200/10 text-8xl sm:text-9xl absolute top-1/3 right-12 animate-float" style="animation-delay: 2.5s;"></i>
+    <i class="fa-solid fa-pepper-hot text-amber-400/10 text-6xl sm:text-7xl absolute bottom-20 left-12 animate-float" style="animation-delay: 0.8s;"></i>
+  </div>
+
+  <!-- Container Utama Game -->
+  <main class="relative z-10 w-full max-w-4xl">
+
+    <!-- Tombol Kontrol Suara di Pojok Atas -->
+    <div class="flex justify-between items-center mb-4 px-1">
+      <div class="inline-flex items-center gap-2 bg-white/15 backdrop-blur-md text-white px-4 py-2 rounded-full text-sm sm:text-base font-bold border border-white/20">
+        <i class="fa-solid fa-book-quran text-amber-300"></i>
+        <span>PAI & Budi Pekerti • Fase D (SMP)</span>
+      </div>
+
+      <button id="soundToggleBtn" onclick="toggleSound()" class="bg-white/20 hover:bg-white/30 backdrop-blur-md text-white px-4 py-2 rounded-full text-sm sm:text-base font-bold border border-white/25 transition flex items-center gap-2 cursor-pointer" title="Aktifkan/Matikan Efek Suara">
+        <i id="soundIcon" class="fa-solid fa-volume-high text-amber-300"></i>
+        <span id="soundText" class="hidden sm:inline">Suara Aktif</span>
+      </button>
+    </div>
+
+    <!-- ==========================================
+         LAYAR 1: PEMBUKA (START SCREEN)
+         ========================================== -->
+    <section id="startScreen" class="bg-white rounded-3xl shadow-2xl overflow-hidden border-4 border-amber-300 animate-pop">
+      <!-- Header Banner Penuh Warna -->
+      <div class="bg-gradient-to-r from-amber-400 via-orange-400 to-amber-500 p-6 sm:p-10 text-center relative overflow-hidden">
+        <div class="inline-flex items-center gap-2 bg-emerald-900/90 text-amber-300 px-4 py-1.5 rounded-full text-sm sm:text-base font-extrabold mb-4 shadow-md">
+          <i class="fa-solid fa-compass"></i>
+          <span>PETUALANGAN SEJARAH NUSANTARA</span>
+        </div>
+        <h1 class="font-display text-3xl sm:text-5xl font-bold text-slate-900 leading-tight drop-shadow-sm">
+          Sejarah Masuknya Islam di Indonesia
+        </h1>
+        <p class="text-slate-900/90 font-semibold text-base sm:text-xl mt-3 max-w-2xl mx-auto">
+          Uji pemahamanmu tentang jalur rempah, dakwah damai para ulama, dan nilai teladan pelajar muslim!
+        </p>
+      </div>
+
+      <!-- Konten Layar Pembuka -->
+      <div class="p-6 sm:p-10 bg-amber-50/50">
+        <!-- Info Kartu Materi -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+          <div class="bg-emerald-100 border-2 border-emerald-300 rounded-2xl p-4 flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-xl bg-emerald-600 text-white flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-list-check"></i>
+            </div>
+            <div>
+              <div class="text-xs font-extrabold uppercase text-emerald-700">Jumlah Soal</div>
+              <div class="text-lg font-extrabold text-slate-800">10 Pilihan Ganda</div>
+            </div>
+          </div>
+
+          <div class="bg-sky-100 border-2 border-sky-300 rounded-2xl p-4 flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-xl bg-sky-600 text-white flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-dove"></i>
+            </div>
+            <div>
+              <div class="text-xs font-extrabold uppercase text-sky-700">Topik Utama</div>
+              <div class="text-lg font-extrabold text-slate-800">Dakwah Damai</div>
+            </div>
+          </div>
+
+          <div class="bg-pink-100 border-2 border-pink-300 rounded-2xl p-4 flex items-center gap-3.5">
+            <div class="w-12 h-12 rounded-xl bg-pink-600 text-white flex items-center justify-center text-xl shrink-0">
+              <i class="fa-solid fa-award"></i>
+            </div>
+            <div>
+              <div class="text-xs font-extrabold uppercase text-pink-700">Target Skor</div>
+              <div class="text-lg font-extrabold text-slate-800">Maksimal 100 Poin</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Form Input Nama Siswa -->
+        <div class="max-w-lg mx-auto bg-white p-6 rounded-2xl border-2 border-slate-200 shadow-sm mb-8">
+          <label for="playerNameInput" class="block text-base sm:text-lg font-extrabold text-slate-800 mb-2">
+            <i class="fa-solid fa-user-graduate text-emerald-600 mr-1.5"></i>
+            Masukkan Nama Lengkapmu (Opsional):
+          </label>
+          <input
+            type="text"
+            id="playerNameInput"
+            placeholder="Contoh: Ahmad Fauzan / Siti Aisyah..."
+            maxlength="40"
+            class="w-full px-4 py-3.5 text-base sm:text-lg font-semibold rounded-xl border-2 border-slate-300 focus:border-emerald-600 focus:outline-none focus:ring-4 focus:ring-emerald-500/20 transition"
+          >
+          <p class="text-sm text-slate-500 mt-2">
+            Nama akan ditampilkan pada sertifikat skor akhir. Jika dikosongkan, akan tertulis <b>"Pelajar Hebat"</b>.
+          </p>
+        </div>
+
+        <!-- Tombol Mulai -->
+        <div class="text-center">
+          <button
+            onclick="startQuiz()"
+            class="btn-3d bg-emerald-600 hover:bg-emerald-500 text-white font-display text-xl sm:text-2xl font-bold px-10 py-4 rounded-2xl inline-flex items-center gap-3 cursor-pointer"
+          >
+            <span>Mulai Kuis Sekarang</span>
+            <i class="fa-solid fa-circle-play"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         LAYAR 2: BERMAIN KUIS (QUIZ SCREEN)
+         ========================================== -->
+    <section id="quizScreen" class="hidden bg-white rounded-3xl shadow-2xl overflow-hidden border-4 border-white animate-pop">
+      <!-- Top Bar Progres & Skor -->
+      <div class="bg-slate-900 text-white p-5 sm:px-8 sm:py-6">
+        <div class="flex flex-wrap items-center justify-between gap-4 mb-3">
+          <!-- Nomor Soal -->
+          <div class="flex items-center gap-3">
+            <span class="bg-amber-400 text-slate-900 font-extrabold px-4 py-1.5 rounded-xl text-base sm:text-lg">
+              Soal <span id="questionNumber">1</span> / 10
+            </span>
+            <span id="categoryBadge" class="bg-emerald-700/80 text-emerald-200 border border-emerald-500/40 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-bold">
+              Jalur Perdagangan Dunia
+            </span>
+          </div>
+
+          <!-- Skor Langsung -->
+          <div class="flex items-center gap-2 bg-slate-800 border border-slate-700 px-4 py-1.5 rounded-xl">
+            <i class="fa-solid fa-star text-amber-400 text-lg"></i>
+            <span class="text-sm sm:text-base font-bold text-slate-300">Skor:</span>
+            <span id="liveScore" class="text-xl sm:text-2xl font-extrabold text-amber-400">0</span>
+          </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-3.5 bg-slate-700 rounded-full overflow-hidden">
+          <div id="progressBar" class="h-full bg-gradient-to-r from-amber-400 to-emerald-400 transition-all duration-500 rounded-full" style="width: 10%;"></div>
+        </div>
+      </div>
+
+      <!-- Area Pertanyaan & Pilihan Jawaban -->
+      <div class="p-6 sm:p-8 md:p-10 bg-slate-50">
+        <!-- Teks Pertanyaan -->
+        <div class="bg-white rounded-2xl p-5 sm:p-7 border-2 border-slate-200 shadow-sm mb-6">
+          <h2 id="questionText" class="text-xl sm:text-2xl font-extrabold text-slate-800 leading-relaxed">
+            Memuat pertanyaan...
+          </h2>
+        </div>
+
+        <!-- Daftar Opsi Pilihan Ganda (A, B, C, D) -->
+        <div id="optionsContainer" class="grid grid-cols-1 gap-3.5 sm:gap-4">
+          <!-- Opsi akan dirender oleh JavaScript -->
+        </div>
+
+        <!-- Kotak Umpan Balik / Pembahasan (Muncul setelah menjawab) -->
+        <div id="feedbackBox" class="hidden mt-6 rounded-2xl p-5 sm:p-6 border-2 animate-pop">
+          <div class="flex items-start gap-4">
+            <div id="feedbackIcon" class="w-12 h-12 rounded-2xl flex items-center justify-center text-2xl shrink-0 text-white">
+              <i class="fa-solid fa-check"></i>
+            </div>
+            <div class="flex-1">
+              <h3 id="feedbackTitle" class="text-lg sm:text-xl font-extrabold mb-1">
+                Jawaban Benar!
+              </h3>
+              <p id="feedbackExplanation" class="text-base sm:text-lg font-medium leading-relaxed">
+                Penjelasan materi muncul di sini.
+              </p>
+            </div>
+          </div>
+
+          <div class="mt-5 flex justify-end">
+            <button
+              id="nextBtn"
+              onclick="nextQuestion()"
+              class="btn-3d bg-slate-900 hover:bg-slate-800 text-white font-bold text-base sm:text-lg px-7 py-3.5 rounded-xl inline-flex items-center gap-2.5 cursor-pointer"
+            >
+              <span id="nextBtnText">Soal Berikutnya</span>
+              <i class="fa-solid fa-arrow-right"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         LAYAR 3: HASIL AKHIR (RESULT SCREEN)
+         ========================================== -->
+    <section id="resultScreen" class="hidden bg-white rounded-3xl shadow-2xl overflow-hidden border-4 border-amber-300 animate-pop">
+      <!-- Header Hasil -->
+      <div class="bg-gradient-to-r from-emerald-700 via-teal-600 to-sky-700 p-7 sm:p-10 text-center text-white relative">
+        <div class="w-20 h-20 sm:w-24 sm:h-24 bg-amber-400 text-slate-900 rounded-full flex items-center justify-center text-4xl sm:text-5xl mx-auto mb-4 shadow-lg border-4 border-white">
+          <i id="trophyIcon" class="fa-solid fa-trophy"></i>
+        </div>
+        <p class="text-amber-300 font-extrabold uppercase tracking-wider text-sm sm:text-base mb-1">
+          Kuis Selesai! Selamat kepada:
+        </p>
+        <h2 id="resultPlayerName" class="font-display text-3xl sm:text-4xl font-bold text-white mb-3">
+          Pelajar Hebat
+        </h2>
+        <div class="inline-block bg-white/20 backdrop-blur-md border border-white/30 px-5 py-2 rounded-full">
+          <span class="text-sm sm:text-base font-bold">Predikat: </span>
+          <span id="resultRank" class="text-amber-300 font-extrabold text-base sm:text-lg">Sejarawan Muda Nusantara</span>
+        </div>
+      </div>
+
+      <!-- Ringkasan Skor & Statistik -->
+      <div class="p-6 sm:p-10 bg-amber-50/40">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-8">
+          <!-- Total Skor -->
+          <div class="bg-amber-100 border-2 border-amber-300 rounded-2xl p-5 text-center">
+            <div class="text-sm font-extrabold uppercase text-amber-800 mb-1">Total Skor</div>
+            <div id="finalScore" class="font-display text-4xl sm:text-5xl font-bold text-amber-600">100</div>
+            <div class="text-xs font-bold text-amber-700 mt-1">dari 100 Poin</div>
+          </div>
+
+          <!-- Jawaban Benar -->
+          <div class="bg-emerald-100 border-2 border-emerald-300 rounded-2xl p-5 text-center">
+            <div class="text-sm font-extrabold uppercase text-emerald-800 mb-1">Jawaban Benar</div>
+            <div id="correctCount" class="font-display text-4xl sm:text-5xl font-bold text-emerald-600">10</div>
+            <div class="text-xs font-bold text-emerald-700 mt-1">Soal Tepat</div>
+          </div>
+
+          <!-- Jawaban Salah -->
+          <div class="bg-rose-100 border-2 border-rose-300 rounded-2xl p-5 text-center">
+            <div class="text-sm font-extrabold uppercase text-rose-800 mb-1">Jawaban Salah</div>
+            <div id="wrongCount" class="font-display text-4xl sm:text-5xl font-bold text-rose-600">0</div>
+            <div class="text-xs font-bold text-rose-700 mt-1">Perlu Dipelajari Lagi</div>
+          </div>
+        </div>
+
+        <!-- Pesan Motivasi -->
+        <div class="bg-white border-2 border-slate-200 rounded-2xl p-5 sm:p-6 text-center mb-8 shadow-sm">
+          <p id="resultMessage" class="text-base sm:text-lg font-bold text-slate-700 leading-relaxed">
+            Luar biasa! Kamu sangat memahami sejarah masuknya Islam di Nusantara secara damai. Terus teladani akhlak mulia para ulama dan pedagang muslim!
+          </p>
+        </div>
+
+        <!-- Tombol Aksi -->
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button
+            onclick="restartQuiz()"
+            class="btn-3d w-full sm:w-auto bg-emerald-600 hover:bg-emerald-500 text-white font-display text-lg sm:text-xl font-bold px-8 py-4 rounded-2xl inline-flex items-center justify-center gap-2.5 cursor-pointer"
+          >
+            <i class="fa-solid fa-rotate-right"></i>
+            <span>Main Lagi (Acak Soal)</span>
+          </button>
+
+          <button
+            onclick="backToHome()"
+            class="btn-3d w-full sm:w-auto bg-slate-200 hover:bg-slate-300 text-slate-800 font-display text-lg sm:text-xl font-bold px-8 py-4 rounded-2xl inline-flex items-center justify-center gap-2.5 cursor-pointer"
+          >
+            <i class="fa-solid fa-house"></i>
+            <span>Halaman Awal</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       SCRIPT LOGIKA GAME KUIS & WEB AUDIO API
+       ========================================== -->
+  <script>
+    // 1. Bank Soal Lengkap (10 Soal sesuai 5 Bagian Materi Bahan Ajar)
+    const masterQuestions = [
+      {
+        category: "1. Jalur Perdagangan Dunia",
+        question: "Letak geografis Indonesia sangat strategis sehingga menjadi pusat perdagangan internasional zaman dahulu, yaitu berada di antara...",
+        options: [
+          "Benua Asia dan Eropa serta Samudra Atlantik dan Hindia",
+          "Benua Asia dan Australia serta Samudra Hindia dan Pasifik",
+          "Benua Afrika dan Australia serta Laut Merah dan Samudra Pasifik",
+          "Benua Amerika dan Asia serta Samudra Arktik dan Hindia"
+        ],
+        answer: 1,
+        explanation: "Indonesia terletak di posisi silang dunia, yakni di antara Benua Asia dan Australia serta di antara Samudra Hindia dan Samudra Pasifik."
+      },
+      {
+        category: "1. Jalur Perdagangan Dunia",
+        question: "Komoditas utama Nusantara yang menarik minat para pedagang dari Arab, Persia, India, dan Tiongkok untuk singgah di Indonesia adalah...",
+        options: [
+          "Batu bara, emas, perak, dan minyak bumi",
+          "Kain sutra, keramik, teh, dan gading gajah",
+          "Rempah-rempah seperti lada, cengkih, pala, dan kayu manis",
+          "Gandum, kurma, minyak zaitun, dan wol"
+        ],
+        answer: 2,
+        explanation: "Nusantara kaya akan rempah-rempah bernilai tinggi seperti lada, cengkih, pala, dan kayu manis yang dicari pedagang mancanegara."
+      },
+      {
+        category: "2. Awal Masuknya Islam",
+        question: "Berdasarkan perkiraan para ahli sejarah, agama Islam mulai masuk ke wilayah Indonesia sekitar abad...",
+        options: [
+          "Abad ke-1 hingga abad ke-4 Masehi",
+          "Abad ke-7 hingga abad ke-13 Masehi",
+          "Abad ke-15 hingga abad ke-18 Masehi",
+          "Abad ke-19 hingga abad ke-20 Masehi"
+        ],
+        answer: 1,
+        explanation: "Para ahli sejarah memperkirakan Islam mulai masuk ke Indonesia sekitar abad ke-7 hingga abad ke-13 Masehi secara bertahap."
+      },
+      {
+        category: "2. Awal Masuknya Islam",
+        question: "Manakah yang BUKAN termasuk jalur damai penyebaran agama Islam di Nusantara?",
+        options: [
+          "Perdagangan dan perkawinan dengan penduduk lokal",
+          "Pendidikan pesantren dan dakwah para ulama",
+          "Penaklukan militer dan peperangan antarbangsa",
+          "Seni budaya dan keteladanan akhlak mulia"
+        ],
+        answer: 2,
+        explanation: "Islam di Indonesia tidak disebarkan melalui kekerasan atau peperangan, melainkan secara damai lewat perdagangan, perkawinan, pendidikan, dakwah, seni budaya, dan keteladanan."
+      },
+      {
+        category: "3. Alasan Islam Mudah Diterima",
+        question: "Sikap para pedagang muslim yang membuat masyarakat Nusantara tertarik mengenal ajaran Islam adalah...",
+        options: [
+          "Jujur, amanah, sopan, dan menghargai adat setempat",
+          "Memaksakan aturan baru dan menolak tradisi lokal",
+          "Hanya bergaul dengan sesama pedagang dari luar negeri",
+          "Menjual barang dagangan dengan harga semahal mungkin"
+        ],
+        answer: 0,
+        explanation: "Para pedagang muslim selalu bersikap jujur, amanah (dapat dipercaya), sopan, dan menghargai adat istiadat masyarakat setempat."
+      },
+      {
+        category: "3. Alasan Islam Mudah Diterima",
+        question: "Bagaimana cara para ulama berdakwah sehingga masyarakat Indonesia memeluk Islam dengan sukarela?",
+        options: [
+          "Mewajibkan upeti bagi penduduk yang belum masuk Islam",
+          "Memberi teladan, berdialog, menghargai budaya lokal, dan membantu masyarakat",
+          "Menghapus seluruh kesenian tradisional yang sudah ada",
+          "Memisahkan masyarakat berdasarkan status kekayaan"
+        ],
+        answer: 1,
+        explanation: "Para ulama berdakwah dengan santun tanpa paksaan, yaitu melalui keteladanan, dialog yang baik, menghargai budaya lokal, dan peduli membantu masyarakat."
+      },
+      {
+        category: "3. Alasan Islam Mudah Diterima",
+        question: "Menurut Q.S. Al-Hujurat [49]: 13, Islam mengajarkan persamaan derajat manusia. Orang yang paling mulia di sisi Allah Swt. adalah orang yang paling...",
+        options: [
+          "Tinggi jabatan dan kekuasaannya",
+          "Banyak harta kekayaan dan keturunannya",
+          "Bertakwa kepada Allah Swt.",
+          "Luas wilayah perdagangannya"
+        ],
+        answer: 2,
+        explanation: "Dalam Q.S. Al-Hujurat [49]: 13 ditegaskan bahwa semua manusia setara, dan yang paling mulia di sisi Allah Swt. adalah orang yang paling bertakwa."
+      },
+      {
+        category: "4. Hikmah Masuknya Islam",
+        question: "Salah satu hikmah penting masuknya Islam di Indonesia dalam bidang keagamaan dan keilmuan adalah...",
+        options: [
+          "Tumbuhnya masjid sebagai pusat ibadah sekaligus pusat pendidikan",
+          "Berkurangnya minat masyarakat terhadap kegiatan seni dan budaya",
+          "Terhentinya hubungan dagang Nusantara dengan bangsa asing",
+          "Hilangnya semangat gotong royong di tengah masyarakat"
+        ],
+        answer: 0,
+        explanation: "Masuknya Islam membawa perubahan positif, seperti berkembangnya pendidikan Islam serta tumbuhnya masjid sebagai pusat ibadah dan pendidikan."
+      },
+      {
+        category: "4. Hikmah Masuknya Islam",
+        question: "Berikut ini yang merupakan dampak positif masuknya Islam di bidang sosial dan budaya di Indonesia adalah...",
+        options: [
+          "Munculnya persaingan tidak sehat antarpedagang",
+          "Lahirnya kerajaan-kerajaan Islam, seni budaya Islam, dan semangat persaudaraan",
+          "Tertutupnya pelabuhan-pelabuhan Nusantara dari pedagang luar",
+          "Terjadinya perpecahan antarsuku di Nusantara"
+        ],
+        answer: 1,
+        explanation: "Hikmah masuknya Islam meliputi lahirnya kerajaan Islam, berkembangnya seni budaya Islam, perdagangan yang jujur, dan meningkatnya semangat persaudaraan."
+      },
+      {
+        category: "5. Nilai-Nilai Keteladanan",
+        question: "Sebagai pelajar muslim di sekolah, wujud meneladani cara penyebaran Islam yang damai dan santun adalah...",
+        options: [
+          "Hanya mau berteman dengan teman yang memiliki hobi sama",
+          "Berkata jujur, menghormati teman yang berbeda, dan menjaga persatuan",
+          "Menyontek saat ujian agar mendapatkan nilai yang tinggi",
+          "Memaksakan pendapat pribadi saat berdiskusi kelompok"
+        ],
+        answer: 1,
+        explanation: "Pelajar muslim dapat meneladani nilai sejarah Islam dengan berkata jujur, menghormati perbedaan, berdakwah lewat akhlak baik, menjaga persatuan, dan belajar sungguh-sungguh."
+      }
+    ];
+
+    // Variabel Status Permainan
+    let questions = [];
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let correctAnswers = 0;
+    let wrongAnswers = 0;
+    let playerName = "Pelajar Hebat";
+    let soundEnabled = true;
+    let isAnswered = false;
+
+    // 2. Web Audio API untuk Efek Suara (Tanpa File Eksternal)
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        audioCtx = new AudioContext();
+      }
+      if (audioCtx.state === 'suspended') {
+        audioCtx.resume();
+      }
+    }
+
+    function playSound(type) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        const now = audioCtx.currentTime;
+
+        if (type === 'click') {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(520, now);
+          osc.frequency.exponentialRampToValueAtTime(680, now + 0.08);
+          gain.gain.setValueAtTime(0.15, now);
+          gain.gain.exponentialRampToValueAtTime(0.01, now + 0.08);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start(now);
+          osc.stop(now + 0.08);
+        } else if (type === 'correct') {
+          // Nada ceria naik (C5 - E5 - G5)
+          const notes = [523.25, 659.25, 783.99];
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+            gain.gain.setValueAtTime(0.22, now + idx * 0.09);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.09 + 0.25);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.09);
+            osc.stop(now + idx * 0.09 + 0.25);
+          });
+        } else if (type === 'wrong') {
+          // Nada rendah lembut
+          const notes = [311.13, 246.94];
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'sawtooth';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.14);
+            gain.gain.setValueAtTime(0.14, now + idx * 0.14);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.14 + 0.25);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.14);
+            osc.stop(now + idx * 0.14 + 0.25);
+          });
+        } else if (type === 'finish') {
+          // Fanfare kemenangan (C5 - E5 - G5 - C6)
+          const notes = [523.25, 659.25, 783.99, 1046.50];
+          notes.forEach((freq, idx) => {
+            const osc = audioCtx.createOscillator();
+            const gain = audioCtx.createGain();
+            osc.type = 'triangle';
+            osc.frequency.setValueAtTime(freq, now + idx * 0.12);
+            gain.gain.setValueAtTime(0.25, now + idx * 0.12);
+            gain.gain.exponentialRampToValueAtTime(0.01, now + idx * 0.12 + 0.45);
+            osc.connect(gain);
+            gain.connect(audioCtx.destination);
+            osc.start(now + idx * 0.12);
+            osc.stop(now + idx * 0.12 + 0.45);
+          });
+        }
+      } catch (e) {
+        // Abaikan jika browser memblokir audio otomatis
+      }
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      const icon = document.getElementById('soundIcon');
+      const text = document.getElementById('soundText');
+      if (soundEnabled) {
+        icon.className = 'fa-solid fa-volume-high text-amber-300';
+        text.textContent = 'Suara Aktif';
+        playSound('click');
+      } else {
+        icon.className = 'fa-solid fa-volume-xmark text-slate-300';
+        text.textContent = 'Suara Mati';
+      }
+    }
+
+    // 3. Fungsi Pengacak Array (Fisher-Yates Shuffle)
+    function shuffleArray(array) {
+      const cloned = [...array];
+      for (let i = cloned.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [cloned[i], cloned[j]] = [cloned[j], cloned[i]];
+      }
+      return cloned;
+    }
+
+    // Menyiapkan soal dengan opsi teracak namun indeks jawaban tetap akurat
+    function prepareQuestions() {
+      const shuffledQuestions = shuffleArray(masterQuestions);
+      return shuffledQuestions.map((q) => {
+        const mappedOptions = q.options.map((optText, idx) => ({
+          text: optText,
+          isCorrect: idx === q.answer
+        }));
+        const shuffledOptions = shuffleArray(mappedOptions);
+        return {
+          category: q.category,
+          question: q.question,
+          options: shuffledOptions.map(o => o.text),
+          answer: shuffledOptions.findIndex(o => o.isCorrect),
+          explanation: q.explanation
+        };
+      });
+    }
+
+    // 4. Alur Layar Permainan
+    function startQuiz() {
+      playSound('click');
+      const inputVal = document.getElementById('playerNameInput').value.trim();
+      playerName = inputVal !== "" ? inputVal : "Pelajar Hebat";
+
+      // Reset statistik
+      questions = prepareQuestions();
+      currentQuestionIndex = 0;
+      score = 0;
+      correctAnswers = 0;
+      wrongAnswers = 0;
+
+      document.getElementById('liveScore').textContent = "0";
+      document.getElementById('startScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.remove('hidden');
+
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      isAnswered = false;
+      const currentQ = questions[currentQuestionIndex];
+      const qNum = currentQuestionIndex + 1;
+
+      // Update Header Progres
+      document.getElementById('questionNumber').textContent = qNum;
+      document.getElementById('categoryBadge').textContent = currentQ.category;
+      document.getElementById('progressBar').style.width = `${(qNum / questions.length) * 100}%`;
+
+      // Update Teks Soal
+      document.getElementById('questionText').textContent = currentQ.question;
+
+      // Sembunyikan Kotak Feedback
+      const feedbackBox = document.getElementById('feedbackBox');
+      feedbackBox.classList.add('hidden');
+
+      // Render Opsi Jawaban
+      const optionsContainer = document.getElementById('optionsContainer');
+      optionsContainer.innerHTML = "";
+
+      const letters = ["A", "B", "C", "D"];
+      const badgeColors = [
+        "bg-emerald-600 text-white",
+        "bg-sky-600 text-white",
+        "bg-amber-500 text-slate-900",
+        "bg-pink-600 text-white"
+      ];
+
+      currentQ.options.forEach((optionText, index) => {
+        const btn = document.createElement('button');
+        btn.type = "button";
+        btn.className = "option-card w-full text-left bg-white hover:bg-amber-50/70 border-slate-200 hover:border-amber-400 rounded-2xl p-4 sm:p-5 flex items-center gap-4 shadow-sm cursor-pointer";
+        btn.onclick = () => selectAnswer(index, btn);
+
+        btn.innerHTML = `
+          <span class="w-11 h-11 rounded-xl ${badgeColors[index]} font-display text-xl font-bold flex items-center justify-center shrink-0 shadow-sm">
+            ${letters[index]}
+          </span>
+          <span class="text-base sm:text-xl font-bold text-slate-800 leading-snug">
+            ${optionText}
+          </span>
+        `;
+        optionsContainer.appendChild(btn);
+      });
+    }
+
+    function selectAnswer(selectedIndex, selectedButton) {
+      if (isAnswered) return;
+      isAnswered = true;
+
+      const currentQ = questions[currentQuestionIndex];
+      const isCorrect = selectedIndex === currentQ.answer;
+      const allButtons = document.querySelectorAll('#optionsContainer button');
+
+      // Nonaktifkan semua tombol setelah memilih
+      allButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        btn.classList.remove('cursor-pointer', 'hover:bg-amber-50/70', 'hover:border-amber-400');
+
+        if (idx === currentQ.answer) {
+          // Tandai jawaban benar dengan warna hijau cerah
+          btn.classList.remove('bg-white', 'border-slate-200');
+          btn.classList.add('bg-emerald-100', 'border-emerald-500', 'ring-4', 'ring-emerald-500/20');
+          btn.innerHTML += `<i class="fa-solid fa-circle-check text-emerald-600 text-2xl ml-auto shrink-0"></i>`;
+        } else if (idx === selectedIndex && !isCorrect) {
+          // Tandai jawaban salah yang dipilih
+          btn.classList.remove('bg-white', 'border-slate-200');
+          btn.classList.add('bg-rose-100', 'border-rose-500', 'animate-shake');
+          btn.innerHTML += `<i class="fa-solid fa-circle-xmark text-rose-600 text-2xl ml-auto shrink-0"></i>`;
+        } else {
+          btn.classList.add('opacity-60');
+        }
+      });
+
+      // Update Skor & Tampilkan Penjelasan
+      const feedbackBox = document.getElementById('feedbackBox');
+      const feedbackIcon = document.getElementById('feedbackIcon');
+      const feedbackTitle = document.getElementById('feedbackTitle');
+      const feedbackExplanation = document.getElementById('feedbackExplanation');
+
+      feedbackBox.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'bg-rose-50', 'border-rose-300');
+
+      if (isCorrect) {
+        playSound('correct');
+        score += 10;
+        correctAnswers++;
+        document.getElementById('liveScore').textContent = score;
+
+        feedbackBox.classList.add('bg-emerald-50', 'border-emerald-300');
+        feedbackIcon.className = "w-12 h-12 rounded-2xl bg-emerald-600 flex items-center justify-center text-2xl shrink-0 text-white";
+        feedbackIcon.innerHTML = `<i class="fa-solid fa-check"></i>`;
+        feedbackTitle.className = "text-lg sm:text-xl font-extrabold text-emerald-800 mb-1";
+        feedbackTitle.textContent = "Tepat Sekali! (+10 Poin)";
+        feedbackExplanation.className = "text-base sm:text-lg font-medium text-emerald-900 leading-relaxed";
+      } else {
+        playSound('wrong');
+        wrongAnswers++;
+
+        feedbackBox.classList.add('bg-rose-50', 'border-rose-300');
+        feedbackIcon.className = "w-12 h-12 rounded-2xl bg-rose-600 flex items-center justify-center text-2xl shrink-0 text-white";
+        feedbackIcon.innerHTML = `<i class="fa-solid fa-lightbulb"></i>`;
+        feedbackTitle.className = "text-lg sm:text-xl font-extrabold text-rose-800 mb-1";
+        feedbackTitle.textContent = "Kurang Tepat, Mari Pelajari!";
+        feedbackExplanation.className = "text-base sm:text-lg font-medium text-rose-900 leading-relaxed";
+      }
+
+      feedbackExplanation.textContent = currentQ.explanation;
+
+      // Ubah teks tombol jika sudah di soal terakhir
+      const nextBtnText = document.getElementById('nextBtnText');
+      if (currentQuestionIndex === questions.length - 1) {
+        nextBtnText.textContent = "Lihat Hasil Akhir";
+      } else {
+        nextBtnText.textContent = "Soal Berikutnya";
+      }
+    }
+
+    function nextQuestion() {
+      playSound('click');
+      if (currentQuestionIndex < questions.length - 1) {
+        currentQuestionIndex++;
+        renderQuestion();
+      } else {
+        showResults();
+      }
+    }
+
+    function showResults() {
+      playSound('finish');
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('resultScreen').classList.remove('hidden');
+
+      document.getElementById('resultPlayerName').textContent = playerName;
+      document.getElementById('finalScore').textContent = score;
+      document.getElementById('correctCount').textContent = correctAnswers;
+      document.getElementById('wrongCount').textContent = wrongAnswers;
+
+      // Penentuan Predikat & Pesan Motivasi
+      const rankEl = document.getElementById('resultRank');
+      const msgEl = document.getElementById('resultMessage');
+      const trophyEl = document.getElementById('trophyIcon');
+
+      if (score >= 90) {
+        rankEl.textContent = "Sejarawan Muda Nusantara 🏆";
+        trophyEl.className = "fa-solid fa-trophy";
+        msgEl.textContent = "Luar biasa! Kamu menguasai sejarah masuknya Islam di Indonesia dengan sangat baik. Terus teladani akhlak jujur, damai, dan penuh hikmah dalam kehidupan sehari-hari!";
+      } else if (score >= 70) {
+        rankEl.textContent = "Penjelajah Jejak Dakwah 🧭";
+        trophyEl.className = "fa-solid fa-medal";
+        msgEl.textContent = "Hebat! Pemahamanmu tentang jalur perdagangan rempah dan dakwah damai sudah sangat baik. Tingkatkan terus semangat belajarmu!";
+      } else {
+        rankEl.textContent = "Pejuang Ilmu Nusantara 📚";
+        trophyEl.className = "fa-solid fa-book-open-reader";
+        msgEl.textContent = "Tetap semangat! Belajar sejarah adalah langkah awal meneladani akhlak mulia para pendahulu. Coba mainkan kuis lagi untuk meraih skor tertinggi!";
+      }
+    }
+
+    function restartQuiz() {
+      startQuiz();
+    }
+
+    function backToHome() {
+      playSound('click');
+      document.getElementById('resultScreen').classList.add('hidden');
+      document.getElementById('quizScreen').classList.add('hidden');
+      document.getElementById('startScreen').classList.remove('hidden');
+    }
+  </script>
+</body>
+</html>
